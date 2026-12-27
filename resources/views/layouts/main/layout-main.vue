@@ -69,7 +69,9 @@ onBeforeUnmount(() => {
 
 const links = computed(() => [
     { label: "Main Menu", href: route("home") },
-    { label: "Create Listing", href: route("listings.create") },
+    ...(!auth.value?.is_banned
+        ? [{ label: "Create Listing", href: route("listings.create") }]
+        : []),
     ...(auth.value
         ? [{ label: "My Listings", href: route("listings.index") }]
         : []),
@@ -243,6 +245,8 @@ const links = computed(() => [
                         Switch to {{ page.props.market.world === 2005 ? 2004 : 2005 }} <span aria-hidden="true">→</span>
                     </a>
                 </div>
+
+                <BanNotice v-if="auth?.is_banned" :user="auth" />
 
                 <slot />
 

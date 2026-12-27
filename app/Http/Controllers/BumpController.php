@@ -20,6 +20,8 @@ class BumpController
 
     public function index()
     {
+        $this->authorize('update', Listing::class);
+
         $listings = $this->user->listings()
             ->whereNull('sold_at')
             ->whereNull('paused_at')
@@ -35,6 +37,8 @@ class BumpController
 
     public function indexExpired()
     {
+        $this->authorize('update', Listing::class);
+
         $listings = $this->user->listings()
             ->whereNull('sold_at')
             ->whereNull('paused_at')

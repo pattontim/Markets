@@ -5,7 +5,6 @@ namespace App\Policies;
 use App\Models\Listing;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Support\Facades\Auth;
 
 class ListingPolicy
 {
@@ -23,37 +22,17 @@ class ListingPolicy
 
     public function create(User $user): bool
     {
-        if ($user->is_banned) {
-            return false;
-        }
-        
-        return $user !== null;
+        return ! $user->is_banned;
     }
 
-    public function update(User $user, Listing $listing): bool
+    public function update(User $user, ?Listing $listing = null): bool
     {
-        if ($user->is_admin) {
-            return true;
-        }
-
-        if ($user->is_banned) {
-            return false;
-        }
-
-        return $user->id === $listing->user_id;
+        return ! $user->is_banned && (! $listing || $this->delete($user, $listing));
     }
 
-    public function delete(?User $user, Listing $listing): bool
+    public function delete(User $user, Listing $listing): bool
     {
-        if ($user->is_admin) {
-            return true;
-        }
-
-        if (!is_null($listing->sold_at)) {
-            return false;
-        }
-
-        return $user->id === $listing->user_id;
+        return $user->is_admin || $user->id === $listing->user_id;
     }
 
     public function restore(?User $user, Listing $listing): bool

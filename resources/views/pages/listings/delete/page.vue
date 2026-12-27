@@ -2,13 +2,14 @@
 import { XMarkIcon, CheckIcon } from "@heroicons/vue/24/outline";
 
 const props = defineProps<Pages.ListingsDeletePage>();
+const auth = useAuth();
 
 const typeVerb = computed(() => {
     return props.listing.type === "buy" ? "Bought" : "Sold";
 });
 
 const submit = (close: () => void) => {
-    router.delete(route("listings.destroy", { listing: props.listing.id }), {
+    router.delete(route(`market.${props.listing.world}.listings.destroy`, { listing: props.listing.id }), {
         preserveScroll: true,
     });
     close();
@@ -28,8 +29,14 @@ const submit = (close: () => void) => {
                 </div>
 
                 <p class="text-stone-300">
-                    Are you sure you want to remove this listing? This action
-                    cannot be undone.
+                    <template v-if="listing.soldAt">
+                        Remove {{ toDisplayName(listing.username) }}’s completed
+                        {{ listing.type === "buy" ? "purchase" : "sale" }} of
+                        {{ listing.quantity.toLocaleString() }} × {{ listing.item?.name }}
+                        from Market history?
+                    </template>
+                    <template v-else>Are you sure you want to remove this listing?</template>
+                    This action cannot be undone.
                 </p>
 
                 <div v-if="listing.item" class="flex items-center gap-2">
@@ -59,6 +66,7 @@ const submit = (close: () => void) => {
                     </BaseButton>
 
                     <BaseButton
+                        v-if="!listing.soldAt && !auth?.is_banned"
                         type="button"
                         variant="success"
                         class="flex items-center gap-1"

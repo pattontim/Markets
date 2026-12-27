@@ -26,6 +26,8 @@ class UnpauseController
      */
     public function index(): RedirectResponse
     {
+        $this->authorize('update', Listing::class);
+
         $listings = $this->user->listings()->paused()->get();
 
         $listings->each(function ($listing) {

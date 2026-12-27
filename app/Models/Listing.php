@@ -138,6 +138,15 @@ class Listing extends Model
 
         if ($this->sold_at) {
             Cache::tags(Market::key("item_sales_{$this->item_id}", $this->world))->flush();
+
+            // Pre-split trades are also cached under the 2005 item's own ID.
+            if ($this->world === 2004 && Market::hasSplit() && $this->sold_at->lt(Market::splitAt())) {
+                Cache::tags(Market::key('home_listings', 2005))->flush();
+                $otherId = Item::forMarket(2005)->where('game_id', $this->item->game_id)->value('id');
+                if ($otherId) {
+                    Cache::tags(Market::key("item_sales_{$otherId}", 2005))->flush();
+                }
+            }
         }
     }
 

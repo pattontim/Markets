@@ -75,8 +75,8 @@ Route::middleware('auth')->group(function () {
     Route::get('account', AccountController::class)->name('account');
 
     Route::middleware(AuthorizeAdmin::class)->group(function () {
-        Route::post('/ban/{username:username}', [BanController::class, 'store'])->name('ban.store');
-        Route::delete('/ban/{username:username}', [BanController::class, 'destroy'])->name('ban.destroy');
+        Route::post('/admin/users/{user}/ban', [BanController::class, 'store'])->name('ban.store');
+        Route::delete('/admin/users/{user}/ban', [BanController::class, 'destroy'])->name('ban.destroy');
 
         Route::post('/promote/{user}', [PromoteController::class, 'store'])->name('promote.store');
         Route::delete('/demote/{user}', [PromoteController::class, 'destroy'])->name('promote.destroy');

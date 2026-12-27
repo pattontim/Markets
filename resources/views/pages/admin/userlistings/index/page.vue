@@ -207,7 +207,7 @@ const currentUrl = computed(() => {
 
                 <td class="sm:px-1">
                     <div class="flex flex-nowrap justify-end gap-1">
-                        <DropdownMenu>
+                        <DropdownMenu v-if="listing.status !== 'Deleted'">
                             <DropdownItem
                                 v-if="
                                     (listing.status === 'Active' ||
@@ -284,7 +284,6 @@ const currentUrl = computed(() => {
                             </DropdownItem>
 
                             <DropdownItem
-                                v-if="listing.status !== 'Deleted'"
                                 :icon="XMarkIcon"
                                 text-color="text-red-500"
                                 @click="

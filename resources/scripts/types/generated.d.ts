@@ -109,6 +109,7 @@ pausedAt: string | null;
 export type ListingData = {
 canManage: boolean;
 id: number;
+world: 2004 | 2005;
 type: Enums.ListingType;
 price: number | null;
 quantity: number;
@@ -175,6 +176,7 @@ name: string;
 is_admin: boolean;
 is_banned: boolean;
 banned_reason: string | null;
+banned_until: string | null;
 };
 }
 declare namespace Data.User {
@@ -187,6 +189,8 @@ createdAt: string;
 isAdmin: boolean;
 isBanned: boolean;
 bannedAt: string | null;
+bannedUntil: string | null;
+bannedReason: string | null;
 usernames: Array<string>;
 };
 }
@@ -247,6 +251,7 @@ referrals: {data:Array<Data.Referral.ReferralData>;links:Array<{url:string | nul
 };
 export type UsersIndexPage = {
 username: string;
+banUserId: number | null;
 is_banned: boolean;
 listings: {data:Array<Data.Listing.ListingData>;links:Array<{url:string | null;label:string;active:boolean;}>;meta:{current_page:number;first_page_url:string;from:number | null;last_page:number;last_page_url:string;next_page_url:string | null;path:string;per_page:number;prev_page_url:string | null;to:number | null;total:number;};};
 back: string | null;

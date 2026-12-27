@@ -8,7 +8,7 @@ const props = defineProps<Pages.Admin.BannersCreatePage>();
 const form = useForm({
     ...props.bannerForm,
     banner_image_file: null as File | null,
-    remove_banner_image: false,
+    remove_banner_image: false as boolean,
 });
 
 const bannerTypes = computed((): Enums.BannerType[] => [

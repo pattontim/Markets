@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { Tooltip } from "floating-vue";
-import "floating-vue/dist/style.css";
 import {
     PencilSquareIcon,
     ArrowTrendingUpIcon,
@@ -19,6 +17,11 @@ const typeVerb = computed(() => {
 });
 
 const page = usePage();
+const auth = useAuth();
+const canEdit = computed(() =>
+    !auth.value?.is_banned && props.listing.world === page.props.market.world,
+);
+const active = computed(() => canEdit.value && !props.listing.soldAt);
 const currentUrl = computed(() => {
     const url = new URL(page.url, window.location.origin);
     url.searchParams.delete("redirect");
@@ -31,7 +34,7 @@ const currentUrl = computed(() => {
         <div class="flex flex-nowrap justify-end gap-1">
             <DropdownMenu>
                 <DropdownItem
-                    v-if="!listing.soldAt"
+                    v-if="active"
                     :icon="ArrowTrendingUpIcon"
                     text-color="text-amber-400"
                     @click="
@@ -47,7 +50,7 @@ const currentUrl = computed(() => {
                 </DropdownItem>
 
                 <DropdownItem
-                    v-if="!listing.soldAt && !listing.pausedAt"
+                    v-if="active && !listing.pausedAt"
                     :icon="PauseIcon"
                     text-color="text-rose-500"
                     @click="
@@ -63,7 +66,7 @@ const currentUrl = computed(() => {
                 </DropdownItem>
 
                 <DropdownItem
-                    v-else-if="!listing.soldAt && listing.pausedAt"
+                    v-else-if="active && listing.pausedAt"
                     :icon="PlayIcon"
                     text-color="text-emerald-500"
                     @click="
@@ -79,7 +82,7 @@ const currentUrl = computed(() => {
                 </DropdownItem>
 
                 <DropdownItem
-                    v-if="!listing.soldAt"
+                    v-if="active"
                     :icon="CheckIcon"
                     text-color="text-green-500"
                     @click="
@@ -96,6 +99,7 @@ const currentUrl = computed(() => {
                 </DropdownItem>
 
                 <DropdownItem
+                    v-if="canEdit"
                     :icon="PencilSquareIcon"
                     text-color="text-amber-500"
                     @click="
@@ -108,12 +112,11 @@ const currentUrl = computed(() => {
                 </DropdownItem>
 
                 <DropdownItem
-                    v-if="!listing.soldAt"
                     :icon="XMarkIcon"
                     text-color="text-red-500"
                     @click="
                         router.visit(
-                            route('listings.delete', {
+                            route(`market.${listing.world}.listings.delete`, {
                                 listing,
                                 redirect: currentUrl,
                             }),

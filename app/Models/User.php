@@ -28,6 +28,8 @@ class User extends Authenticatable implements JWTSubject
         'email',
         'discord_id',
         'banned_at',
+        'banned_reason',
+        'banned_until',
         'is_banned',
         'is_admin',
     ];
@@ -54,7 +56,13 @@ class User extends Authenticatable implements JWTSubject
         return [
             'email_verified_at' => 'datetime',
             'banned_at' => 'datetime',
+            'banned_until' => 'datetime',
         ];
+    }
+
+    public function getIsBannedAttribute(?bool $value): bool
+    {
+        return $value && ($this->banned_until === null || $this->banned_until->isFuture());
     }
 
     public function usernames(): HasMany

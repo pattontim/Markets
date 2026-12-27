@@ -5,12 +5,12 @@ import "floating-vue/dist/style.css";
 import { ChatBubbleBottomCenterIcon } from "@heroicons/vue/24/solid/index.js";
 
 defineProps<{
-    listing: Data.Listing.ListingData;
+    listing: Data.Listing.ListingData | Data.Listing.AdminListingData;
 }>();
 </script>
 
 <template>
-    <td :colspan="listing.canManage ? 1 : 2" class="max-w-[200px] sm:px-1">
+    <td :colspan="'canManage' in listing && listing.canManage ? 1 : 2" class="max-w-[200px] sm:px-1">
         <template v-if="listing.notes">
             <Tooltip class="hidden sm:block">
                 <p class="truncate">

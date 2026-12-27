@@ -304,10 +304,10 @@ onUnmounted(() => {
                 :banner="banner"
             ></Banner>
 
-            <UsernamesAlert v-if="auth && !listingForm?.usernames?.length" />
+            <UsernamesAlert v-if="auth && !auth.is_banned && !listingForm?.usernames?.length" />
 
             <ListingForm
-                v-if="auth"
+                v-if="auth && !auth.is_banned"
                 :listing-form="form"
                 :submit-route="route('listings.store')"
                 submit-method="post"
@@ -339,7 +339,7 @@ onUnmounted(() => {
 
                         <NoteTableData :listing="listing" />
 
-                        <ActionTableData v-if="market.world === 2004 || firstSharedSale < 0 || index < firstSharedSale" :listing="listing" />
+                        <ActionTableData :listing="listing" />
                     </template>
                     </ListingTableRow>
                 </template>

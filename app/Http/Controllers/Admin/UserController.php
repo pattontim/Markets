@@ -55,7 +55,8 @@ class UserController
 
         $is_banned = filter_var($filters['is_banned'] ?? null, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
         if ($is_banned) {
-            $users = $users->where('is_banned', true);
+            $users->where('is_banned', true)
+                ->where(fn ($query) => $query->whereNull('banned_until')->orWhere('banned_until', '>', now()));
         }
 
         $is_admin = filter_var($filters['is_admin'] ?? null, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);

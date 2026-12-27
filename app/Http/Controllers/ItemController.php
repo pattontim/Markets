@@ -74,7 +74,9 @@ class ItemController
                 ->paginate(perPage: 10, pageName: 'sold_page', page: $page)
         );
 
-        return $salesPage->withPath(request()->url())->withQueryString();
+        $pageForViewer = clone $salesPage;
+
+        return $pageForViewer->setCollection(clone $salesPage->getCollection())->withPath(request()->url())->withQueryString();
     }
 
     protected function getLatestUsername()

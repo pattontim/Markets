@@ -36,12 +36,12 @@ class AdminListingData extends Data
 
     private static function determineStatus(DateTime $updatedAt, ?DateTime $soldAt, ?DateTime $deletedAt, ?DateTime $pausedAt): string
     {
-        if ($soldAt !== null) {
-            return 'Sold';
-        }
-
         if ($deletedAt !== null) {
             return 'Deleted';
+        }
+
+        if ($soldAt !== null) {
+            return 'Sold';
         }
 
         if ($updatedAt < (new DateTime)->modify('-7 days')) {

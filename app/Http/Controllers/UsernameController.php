@@ -22,11 +22,14 @@ class UsernameController
 
         $back = $request->query('back');
 
-        $is_banned = (bool) Username::forMarket()->where('username', $username)->first()?->user?->is_banned;
+        $account = $request->user()?->is_admin
+            ? Username::forMarket()->where('username', $username)->first()?->user
+            : null;
 
         return inertia('users/index/page', new UsersIndexPage(
             username: $username,
-            is_banned: $is_banned,
+            banUserId: $account?->id,
+            is_banned: (bool) $account?->is_banned,
             listings: ListingData::collect($listings, PaginatedDataCollection::class),
             back: $back
         ));

@@ -3,8 +3,6 @@ import {
     UserIcon,
     Bars3Icon,
     ArrowLeftIcon,
-    ArrowUturnLeftIcon,
-    XMarkIcon,
     KeyIcon,
     FaceFrownIcon,
 } from "@heroicons/vue/24/outline";
@@ -67,43 +65,13 @@ const isCurrentRoute = (matchingRoutes: any) => {
                     </div>
                 </div>
 
-                <div
-                    v-if="selectedUser.usernames.length > 0"
-                    class="flex flex-col gap-2 sm:flex-row sm:items-center"
-                >
-                    <button
-                        v-if="!selectedUser.isBanned"
-                        type="button"
-                        class="flex items-center gap-2 rounded-sm bg-stone-800 px-2 py-1 text-red-500 hover:bg-stone-900"
-                        @click="
-                            router.post(
-                                route('ban.store', {
-                                    username: selectedUser.usernames[0],
-                                }),
-                                { preserveScroll: true },
-                            )
-                        "
-                    >
-                        <XMarkIcon class="size-5" />
-                        Ban User
-                    </button>
-
-                    <button
-                        v-if="selectedUser.isBanned"
-                        type="button"
-                        class="flex items-center gap-2 rounded-sm bg-stone-800 px-2 py-1 text-green-500 hover:bg-stone-900"
-                        @click="
-                            router.delete(
-                                route('ban.destroy', {
-                                    username: selectedUser.usernames[0],
-                                }),
-                                { preserveScroll: true },
-                            )
-                        "
-                    >
-                        <ArrowUturnLeftIcon class="size-5" />
-                        Unban User
-                    </button>
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+                    <BanControls
+                        :key="selectedUser.id"
+                        :user-id="selectedUser.id"
+                        :name="selectedUser.name"
+                        :banned="selectedUser.isBanned"
+                    />
 
                     <button
                         v-if="!selectedUser.isAdmin"
@@ -139,6 +107,13 @@ const isCurrentRoute = (matchingRoutes: any) => {
                         Demote to Noob
                     </button>
                 </div>
+            </div>
+
+            <div v-if="selectedUser.isBanned" class="border-l-4 border-red-800 bg-stone-950 p-3">
+                <p class="font-semibold text-red-300">
+                    {{ selectedUser.bannedUntil ? "Banned until " + new Date(selectedUser.bannedUntil).toLocaleString() : "Permanently banned" }}
+                </p>
+                <p class="whitespace-pre-wrap break-words">{{ selectedUser.bannedReason }}</p>
             </div>
 
             <div

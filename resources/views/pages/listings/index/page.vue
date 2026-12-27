@@ -31,7 +31,7 @@ const canBumpListings = computed(() =>
         >
             <h1 class="text-2xl font-semibold">Active Listings</h1>
 
-            <div class="flex gap-2">
+            <div v-if="!auth?.is_banned" class="flex gap-2">
                 <Tooltip>
                     <BaseButton
                         variant="custom"
@@ -146,7 +146,7 @@ const canBumpListings = computed(() =>
                 </div>
             </div>
 
-            <Tooltip>
+            <Tooltip v-if="!auth?.is_banned">
                 <BaseButton
                     variant="custom"
                     :class="
@@ -223,7 +223,7 @@ const canBumpListings = computed(() =>
                 </div>
             </div>
 
-            <Tooltip>
+            <Tooltip v-if="!auth?.is_banned">
                 <BaseButton
                     variant="custom"
                     :class="

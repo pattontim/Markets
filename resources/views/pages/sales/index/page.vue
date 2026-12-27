@@ -29,6 +29,8 @@ const props = defineProps<Pages.RecentSalesPage>();
                     />
 
                     <NoteTableData :listing="listing" />
+
+                    <ActionTableData :listing="listing" />
                 </template>
             </ListingTableRow>
 

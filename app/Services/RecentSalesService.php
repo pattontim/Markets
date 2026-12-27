@@ -19,6 +19,9 @@ class RecentSalesService
                 ->paginate(20, ['*'], 'page', $page)
         );
 
-        return $sales->withPath(request()->url());
+        // Spatie transforms paginators in place; never cache a viewer's permissions.
+        $pageForViewer = clone $sales;
+
+        return $pageForViewer->setCollection(clone $sales->getCollection())->withPath(request()->url());
     }
 }

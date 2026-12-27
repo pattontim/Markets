@@ -10,6 +10,7 @@ use Spatie\LaravelData\Attributes\Computed;
 use Spatie\LaravelData\Attributes\Hidden;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\LiteralTypeScriptType;
 
 class ListingData extends Data
 {
@@ -18,6 +19,8 @@ class ListingData extends Data
 
     public function __construct(
         public int $id,
+        #[LiteralTypeScriptType('2004 | 2005')]
+        public int $world,
         public ListingType $type,
         public ?int $price,
         public int $quantity,

@@ -26,6 +26,8 @@ class PauseController
      */
     public function index(): RedirectResponse
     {
+        $this->authorize('update', Listing::class);
+
         $listings = $this->user->listings()->active()->get();
 
         $listings->each(function ($listing) {

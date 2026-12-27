@@ -146,6 +146,13 @@ it('shares only pre-split sales while keeping later listings local', function ()
     $this->get('/2004/items/shark?type=sell')->assertInertia(fn (Assert $page) => $page
         ->has('listings.data', 1)->where('listings.data.0.id', $oldActive)
         ->has('soldListings.data', 2)->where('soldListings.data.0.id', $newOldSale)->where('soldListings.data.1.id', $shared));
+
+    $this->actingAs(User::factory()->admin()->create())->delete("/2005/listings/$shared")->assertNotFound();
+    $this->delete("/2004/listings/$shared")->assertRedirect();
+    $this->get('/2005/sales')->assertInertia(fn (Assert $page) => $page
+        ->has('listings.data', 1)->where('listings.data.0.id', $newNewSale));
+    $this->get('/2005/items/shark')->assertInertia(fn (Assert $page) => $page
+        ->has('soldListings.data', 1)->where('soldListings.data.0.id', $newNewSale));
 });
 
 it('rejects cross-world and untradeable items in both listing and offer payloads', function () {

@@ -4,7 +4,7 @@ import "floating-vue/dist/style.css";
 import PopoverMenu from "@/views/components/PopoverMenu.vue";
 
 const props = defineProps<{
-    listing: Data.Listing.ListingData;
+    listing: Data.Listing.ListingData | Data.Listing.AdminListingData;
 }>();
 
 const MAX_PREVIEW_ITEMS = 3;
